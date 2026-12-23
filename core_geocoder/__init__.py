@@ -22,7 +22,7 @@ from .models import (
     ResolutionStatus,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 _DEFAULT_GEOCODER: Geocoder | None = None
 
