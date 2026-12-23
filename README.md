@@ -17,6 +17,13 @@ Maps structured Indian location tuples — `(state, district, block_or_tehsil, p
 ## Installation
 
 ```bash
+pip install core-geocoder
+core-geocoder download   # downloads & SHA-256 verifies v2026.12 into ~/.cache/core-geocoder/
+```
+
+For local development or rebuilding the SQLite gazetteer from raw GIS layers:
+
+```bash
 pip install -e .                 # Runtime library (pure Python + rapidfuzz + stdlib sqlite3)
 pip install -e ".[builder,dev]"  # Includes shapely (for index building), pytest, ruff
 ```
@@ -53,8 +60,8 @@ core-geocoder package --db data/gazetteer.sqlite
 
 ### Hosting Options
 
-- **GitHub Releases (recommended primary):** Direct CDN URLs, up to 2 GB per asset, tied to version tags (`v2026.12`), no auth/interstitial pages.
-- **Google Drive (mirror / base-layer storage):** Share the `.sqlite.gz` as *"Anyone with the link"* and pass `--gdrive-id <FILE_ID>`. The downloader handles Google Drive's large-file confirmation page automatically and detects gzip via magic bytes.
+- **GitHub Releases (default):** Direct CDN URLs tied to release tags ([`v2026.12`](https://github.com/core-stack-org/core-geocoder/releases/tag/v2026.12)).
+- **Google Drive (mirror):** [`gazetteer-v2026.12.sqlite.gz` on Google Drive](https://drive.google.com/file/d/1x9Q3ru-hq572ANKdohkmlQ4rPS-_Pr51/view?usp=sharing) (file ID: `1x9Q3ru-hq572ANKdohkmlQ4rPS-_Pr51`). The downloader handles Google Drive's large-file confirmation automatically and detects gzip via magic bytes.
 
 Download and verify into `~/.cache/core-geocoder/gazetteer.sqlite`:
 
@@ -62,12 +69,15 @@ Download and verify into `~/.cache/core-geocoder/gazetteer.sqlite`:
 # Default (downloads & SHA-256 verifies v2026.12 from GitHub Releases):
 core-geocoder download
 
-# Or specify an explicit URL / Google Drive file ID:
+# From the Google Drive mirror:
+core-geocoder download \
+  --gdrive-id 1x9Q3ru-hq572ANKdohkmlQ4rPS-_Pr51 \
+  --sha256 de8099eea9533a3717e36c5dd87e76981cfc93f4d9abc2d2afd849ce77704eb3
+
+# Or from an explicit HTTPS URL:
 core-geocoder download \
   --url https://github.com/core-stack-org/core-geocoder/releases/download/v2026.12/gazetteer-v2026.12.sqlite.gz \
   --sha256 de8099eea9533a3717e36c5dd87e76981cfc93f4d9abc2d2afd849ce77704eb3
-
-core-geocoder download --gdrive-id <FILE_ID> --sha256 de8099eea9533a3717e36c5dd87e76981cfc93f4d9abc2d2afd849ce77704eb3
 ```
 
 ## Python Usage
