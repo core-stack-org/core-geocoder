@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Generated gazetteer artifacts (distributed separately via releases / object storage)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.sqlite.zst
+data/*.sqlite.gz
+data/*.sha256
+data/*.json
+!data/.gitkeep
